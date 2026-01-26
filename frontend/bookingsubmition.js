@@ -42,7 +42,7 @@ document.getElementById("booking-form").addEventListener("submit", async (e) => 
 const apiURL = 
     (window.location.hostname === "localhost"
         ? "http://localhost:5000/contactus"
-        : "https://YOUR-RENDER-APP.onrender.com/booking"
+        : "https://travelrecommendation-tl40.onrender.com/booking"
     ).trim();
 
   try {

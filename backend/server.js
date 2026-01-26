@@ -10,16 +10,31 @@ const app = express();
 const allowedOrigins = [
   "http://localhost:5500",
   "http://127.0.0.1:5500",
+  "http://localhost:5173", // Vite default
+  "http://127.0.0.1:5173",
   process.env.FRONTEND_URL,
 ].filter(Boolean);
 
+// Fix CORS configuration
 app.use(cors({
   origin: (origin, cb) => {
-    if (!origin) return cb(null, true); // allow Postman/curl
-    if (allowedOrigins.includes(origin)) return cb(null, true);
-    return cb(new Error(`CORS blocked: ${origin}`));
-  }
+    // Allow requests with no origin (mobile apps, Postman, curl)
+    if (!origin) return cb(null, true);
+    
+    // Check if origin is allowed
+    if (allowedOrigins.includes(origin)) {
+      return cb(null, true);
+    }
+    
+    // Instead of throwing error, reject with false
+    console.warn(`CORS blocked origin: ${origin}`);
+    return cb(null, false); // Changed from cb(new Error(...))
+  },
+  credentials: true, // Add this if you're using cookies/auth
+  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization']
 }));
+
 app.use(express.json());
 
 const db = createPool({
@@ -32,13 +47,22 @@ const db = createPool({
   connectionLimit: 10,
 });
 
+// Test database connection
+db.getConnection()
+  .then(conn => {
+    console.log("✓ Database connected");
+    conn.release();
+  })
+  .catch(err => {
+    console.error("✗ Database connection failed:", err.message);
+  });
 
 app.post('/contactus', async (req, res) => {
     try {
         const { name, email, message } = req.body;
 
         if (!name || !email || !message ) {
-            return res.status(400).json({ message: "All fields are required. "});
+            return res.status(400).json({ message: "All fields are required." });
         }
 
         const sql = "INSERT INTO contactus (name, email, message) VALUES (?, ?, ?)";
@@ -54,7 +78,7 @@ app.post('/contactus', async (req, res) => {
             message: "Form submitted successfully!"
         });
     } catch (err) {
-        console.error(err);
+        console.error("CONTACTUS ERROR:", err);
         return res.status(500).json({ message: "Server error" });
     }
 });
@@ -68,7 +92,7 @@ app.post("/booking", async (req, res) => {
       return res.status(400).json({ message: "Missing required fields." });
     }
 
-    // bookingTimes
+    // bookingTimes validation
     if (!Array.isArray(bookingTimes) || bookingTimes.length === 0) {
       return res.status(400).json({ message: "Please select at least one time slot." });
     }
@@ -78,7 +102,7 @@ app.post("/booking", async (req, res) => {
       return res.status(400).json({ message: "Invalid email address." });
     }
 
-    // Convert array -> JSON string so it can be stored in TEXT
+    // Convert array -> JSON string
     const timesJson = JSON.stringify(bookingTimes);
 
     const sql = `
@@ -110,5 +134,5 @@ app.post("/booking", async (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-    console.log("listening");
+    console.log(`✓ Server running on http://localhost:${PORT}`);
 });
