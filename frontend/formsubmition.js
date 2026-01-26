@@ -10,7 +10,7 @@ document.getElementById('contact-form').addEventListener('submit', async functio
     const apiURL = 
         (window.location.hostname === "localhost"
             ? "http://localhost:5000/contactus"
-            : ""
+            : "https://YOUR-RENDER-APP.onrender.com/contactus"
         ).trim();
 
     try {

@@ -7,10 +7,19 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors({
-    origin: ["http://localhost:5500", "http://127.0.0.1:5500", `${process.env.FRONTEND_URL}`],
-}));
+const allowedOrigins = [
+  "http://localhost:5500",
+  "http://127.0.0.1:5500",
+  process.env.FRONTEND_URL,
+].filter(Boolean);
 
+app.use(cors({
+  origin: (origin, cb) => {
+    if (!origin) return cb(null, true); // allow Postman/curl
+    if (allowedOrigins.includes(origin)) return cb(null, true);
+    return cb(new Error(`CORS blocked: ${origin}`));
+  }
+}));
 app.use(express.json());
 
 const db = createPool({
