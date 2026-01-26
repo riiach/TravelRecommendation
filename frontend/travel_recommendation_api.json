@@ -1,0 +1,91 @@
+{
+    "countries": [
+      {
+        "id": 1,
+        "name": "Australia",
+        "cities": [
+          {
+            "name": "Sydney, Australia",
+            "imageUrl": "https://images.pexels.com/photos/15453729/pexels-photo-15453729.jpeg",
+            "description": "A vibrant city known for its iconic landmarks like the Sydney Opera House and Sydney Harbour Bridge.",
+            "visit" : "https://www.cityofsydney.nsw.gov.au/"
+          },
+          {
+            "name": "Melbourne, Australia",
+            "imageUrl": "https://images.pexels.com/photos/17815739/pexels-photo-17815739.jpeg",
+            "description": "A cultural hub famous for its art, food, and diverse neighborhoods.",
+            "visit" : "https://www.melbourne.vic.gov.au/"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "name": "Japan",
+        "cities": [
+          {
+            "name": "Tokyo, Japan",
+            "imageUrl": "https://images.pexels.com/photos/4410426/pexels-photo-4410426.jpeg",
+            "description": "A bustling metropolis blending tradition and modernity, famous for its cherry blossoms and rich culture.",
+            "visit" : "https://www.gotokyo.org/en/index.html"
+          },
+          {
+            "name": "Kyoto, Japan",
+            "imageUrl": "https://images.pexels.com/photos/29537610/pexels-photo-29537610.jpeg",
+            "description": "Known for its historic temples, gardens, and traditional tea houses.",
+            "visit" : "https://kyoto.travel/en/"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "name": "Brazil",
+        "cities": [
+          {
+            "name": "Rio de Janeiro, Brazil",
+            "imageUrl": "https://images.pexels.com/photos/29548796/pexels-photo-29548796.jpeg",
+            "description": "A lively city known for its stunning beaches, vibrant carnival celebrations, and iconic landmarks.",
+            "visit" : "https://www.riodejaneiro.com/"
+          },
+          {
+            "name": "São Paulo, Brazil",
+            "imageUrl": "https://images.pexels.com/photos/23408812/pexels-photo-23408812.jpeg",
+            "description": "The financial hub with diverse culture, arts, and a vibrant nightlife.",
+            "visit" : "https://visitbrasil.com/en/location/sao-paulo/"
+          }
+        ]
+      }
+    ],
+    "temples": [
+      {
+        "id": 1,
+        "name": "Angkor Wat, Cambodia",
+        "imageUrl": "https://images.pexels.com/photos/15890901/pexels-photo-15890901.jpeg",
+        "description": "A UNESCO World Heritage site and the largest religious monument in the world.",
+        "visit" : "https://www.britannica.com/topic/Angkor-Wat"
+      },
+      {
+        "id": 2,
+        "name": "Taj Mahal, India",
+        "imageUrl": "https://images.pexels.com/photos/3881106/pexels-photo-3881106.jpeg",
+        "description": "An iconic symbol of love and a masterpiece of Mughal architecture.",
+        "visit" : "https://www.tajmahal.gov.in/"
+      }
+    ],
+    "beaches": [
+      {
+        "id": 1,
+        "name": "Bora Bora, French Polynesia",
+        "imageUrl": "https://images.pexels.com/photos/12365792/pexels-photo-12365792.jpeg",
+        "description": "An island known for its stunning turquoise waters and luxurious overwater bungalows.",
+        "visit" : "https://www.tahiti.com/island/bora-bora"
+      },
+      {
+        "id": 2,
+        "name": "Copacabana Beach, Brazil",
+        "imageUrl": "https://images.pexels.com/photos/3426870/pexels-photo-3426870.jpeg",
+        "description": "A famous beach in Rio de Janeiro, Brazil, with a vibrant atmosphere and scenic views.",
+        "visit" : "https://www.thecopa.ca/"
+      }
+    ]
+  }
+  

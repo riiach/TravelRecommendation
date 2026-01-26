@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Travel Today</title>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <link rel="stylesheet" href="./travel_booking.css" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+
+    </head>
+    <body>
+        <nav class="nav-bar">
+            <a class="title" href="#">Booking</a>
+            <div class="nav">
+                <a href=".index.html">Home</a>
+                <a href="./index.html#page2">About Us</a>
+                <a href="./index.html#page3">Contact Us</a>
+            </div>
+        </nav>
+        <section>
+            <div class="booking-container">
+                <div class="calendar">
+                    <div class="months p2">
+                        <span class="material-symbols-outlined" id="prev" style="font-size: 1.6rem;">chevron_left</span>
+                        <p class="current-date"></p>
+                        <span class="material-symbols-outlined" id="next" style="font-size: 1.6rem;">chevron_right</span>
+                    </div>
+                    <ul class="weeks p2">
+                        <li>sun</li>
+                        <li>mon</li>
+                        <li>tue</li>
+                        <li>wed</li>
+                        <li>thu</li>
+                        <li>fri</li>
+                        <li>sat</li>
+                    </ul>
+                    <ul class="days p2">
+                    </ul>
+                </div>
+
+                <div class="time">
+                    <ul class="times p2">
+                        <li class="none"></li>
+                        <li class="none"></li>
+                        <li class="none"></li>
+                    </ul>
+                </div>
+                <div class="price">
+                    <p class=" date-label p2"></p>
+                    <div class="total-time"><p class=" time-label p2"></p><p class=" total-hours p2"></p></div>
+                </div>
+            </div>
+            <div class="form-container">
+                <form id="booking-form">
+                    <h1>We'll get back to you soon.</h1>
+                    <input type="hidden" id="bookingDate" name="bookingDate">
+                    <input type="hidden" id="bookingTimes" name="bookingTimes">
+                    <label
+                    for="name"
+                    >Name *</label>
+                    <input 
+                    id="name"
+                    type="text"
+                    placeholder="John Doe"
+                    required
+                    />
+                    <label
+                    for="email"
+                    >Email *</label>
+                    <input 
+                    id="email"
+                    type="email"
+                    placeholder="johndoe@gmail.com"
+                    required
+                    />
+                    <label for="country-code">Contact *</label>
+                    <div class="phone-num-wrapper">
+                    <select name="contact" id="country-code">
+                        <option value="" disabled selected hidden>Country / region</option>
+                    </select>
+                    <input id="phoneNum" type="text" placeholder="Phone number">
+                    </div>
+                    <label
+                    for="message"
+                    >Message</label>
+                    <textarea 
+                    id="message" 
+                    class="message" 
+                    placeholder="Please leave us a message."
+                    ></textarea>
+                    <p id="response"></p>
+                    <button
+                        type="submit"
+                    >Submit</button>
+                </form>
+            </div>
+        </section>
+        <script src="./countryCode.js"></script>
+        <script src="./travel_booking.js"></script>
+        <script src="./bookingsubmition.js"></script>
+    </body>
+</html>    
