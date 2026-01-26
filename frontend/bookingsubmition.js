@@ -12,7 +12,7 @@ document.getElementById("booking-form").addEventListener("submit", async (e) => 
 
   const responseMsg = document.getElementById("response");
 
-  // validate date/time picked from calendar
+  // Validate date/time picked from calendar
   if (!bookingDate) {
     responseMsg.textContent = "Please choose a date first.";
     responseMsg.style.color = "red";
@@ -32,18 +32,27 @@ document.getElementById("booking-form").addEventListener("submit", async (e) => 
     return;
   }
 
-  // validate contact
+  // Validate contact info
+  if (!name.trim() || !email.trim()) {
+    responseMsg.textContent = "Please enter your name and email.";
+    responseMsg.style.color = "red";
+    return;
+  }
+
   if (!countryCode || !phoneNum.trim()) {
     responseMsg.textContent = "Please select a country code and enter phone number.";
     responseMsg.style.color = "red";
     return;
   }
 
-const apiURL = 
-    (window.location.hostname === "localhost"
-        ? "http://localhost:5000/contactus"
+  // Fixed API URL - was pointing to /contactus for localhost!
+  const apiURL = 
+    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+        ? "http://localhost:5000/booking"
         : "https://travelrecommendation-tl40.onrender.com/booking"
-    ).trim();
+    );
+
+  console.log('Sending booking to:', apiURL); // Debug log
 
   try {
     const res = await fetch(apiURL, {
@@ -63,16 +72,38 @@ const apiURL =
     const data = await res.json();
 
     if (res.ok) {
-      responseMsg.textContent = "Booking submitted!";
+      responseMsg.textContent = "Booking submitted successfully!";
       responseMsg.style.color = "#444444";
+      
+      // Clear the form
       e.target.reset();
+      
+      // Reset hidden fields and calendar selections
+      document.getElementById("bookingDate").value = "";
+      document.getElementById("bookingTimes").value = "";
+      
+      // Clear visual selections (if you have these elements)
+      document.querySelectorAll('.days li.clicked').forEach(el => el.classList.remove('clicked'));
+      document.querySelectorAll('.timeline.clicked').forEach(el => el.classList.remove('clicked'));
+      
+      // Clear price display
+      const dateLabel = document.querySelector('.date-label');
+      const timeLabel = document.querySelector('.time-label');
+      const totalHours = document.querySelector('.total-hours');
+      const priceLabel = document.querySelector('.price-label');
+      
+      if (dateLabel) dateLabel.textContent = '';
+      if (timeLabel) timeLabel.textContent = '';
+      if (totalHours) totalHours.textContent = '';
+      if (priceLabel) priceLabel.textContent = '';
+      
     } else {
-      responseMsg.textContent = data.message || "Failed to send. Please try again.";
+      responseMsg.textContent = data.message || "Failed to submit booking. Please try again.";
       responseMsg.style.color = "red";
     }
   } catch (err) {
-    console.error(err);
-    responseMsg.textContent = "Error. Please refresh the page and try again.";
+    console.error('Booking error:', err);
+    responseMsg.textContent = "Network error. Please check your connection and try again.";
     responseMsg.style.color = "red";
   }
 });

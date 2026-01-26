@@ -10,27 +10,25 @@ const app = express();
 const allowedOrigins = [
   "http://localhost:5500",
   "http://127.0.0.1:5500",
-  "http://localhost:5173", // Vite default
+  "http://localhost:5173",
   "http://127.0.0.1:5173",
+  "https://purple-herring-149129.hostingersite.com", // Add your production domain
   process.env.FRONTEND_URL,
 ].filter(Boolean);
 
-// Fix CORS configuration
+// CORS configuration
 app.use(cors({
   origin: (origin, cb) => {
-    // Allow requests with no origin (mobile apps, Postman, curl)
     if (!origin) return cb(null, true);
     
-    // Check if origin is allowed
     if (allowedOrigins.includes(origin)) {
       return cb(null, true);
     }
     
-    // Instead of throwing error, reject with false
     console.warn(`CORS blocked origin: ${origin}`);
-    return cb(null, false); // Changed from cb(new Error(...))
+    return cb(null, false);
   },
-  credentials: true, // Add this if you're using cookies/auth
+  credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization']
 }));
@@ -87,22 +85,18 @@ app.post("/booking", async (req, res) => {
   try {
     const { bookingDate, bookingTimes, name, email, countryCode, phoneNum, message } = req.body;
 
-    // Basic validation
     if (!bookingDate || !bookingTimes || !name || !email || !countryCode || !phoneNum) {
       return res.status(400).json({ message: "Missing required fields." });
     }
 
-    // bookingTimes validation
     if (!Array.isArray(bookingTimes) || bookingTimes.length === 0) {
       return res.status(400).json({ message: "Please select at least one time slot." });
     }
 
-    // email check
     if (!String(email).includes("@")) {
       return res.status(400).json({ message: "Invalid email address." });
     }
 
-    // Convert array -> JSON string
     const timesJson = JSON.stringify(bookingTimes);
 
     const sql = `
