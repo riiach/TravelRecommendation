@@ -1,18 +1,23 @@
 document.getElementById("booking-form").addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  const bookingDate = document.getElementById("bookingDate").value;   // "YYYY-MM-DD"
-  const bookingTimes = document.getElementById("bookingTimes").value; // JSON string like ["10:00","11:00"]
+  const bookingDate = document.getElementById("bookingDate")?.value;
+  const bookingTimes = document.getElementById("bookingTimes")?.value;
 
-  const name = document.getElementById("name").value;
-  const email = document.getElementById("email").value;
-  const countryCode = document.getElementById("country-code").value;
-  const phoneNum = document.getElementById("phoneNum").value;
-  const message = document.getElementById("message").value;
+  const name = document.getElementById("name")?.value;
+  const email = document.getElementById("email")?.value;
+  const countryCode = document.getElementById("country-code")?.value;
+  const phoneNum = document.getElementById("phoneNum")?.value;
+  const message = document.getElementById("message")?.value;
 
   const responseMsg = document.getElementById("response");
 
-  // Validate date/time picked from calendar
+  if (!responseMsg) {
+    console.error("Response message element not found!");
+    return;
+  }
+
+  // Validate date/time
   if (!bookingDate) {
     responseMsg.textContent = "Please choose a date first.";
     responseMsg.style.color = "red";
@@ -33,31 +38,39 @@ document.getElementById("booking-form").addEventListener("submit", async (e) => 
   }
 
   // Validate contact info
-  if (!name.trim() || !email.trim()) {
+  if (!name?.trim() || !email?.trim()) {
     responseMsg.textContent = "Please enter your name and email.";
     responseMsg.style.color = "red";
     return;
   }
 
-  if (!countryCode || !phoneNum.trim()) {
+  if (!countryCode || !phoneNum?.trim()) {
     responseMsg.textContent = "Please select a country code and enter phone number.";
     responseMsg.style.color = "red";
     return;
   }
 
-  // Fixed API URL - was pointing to /contactus for localhost!
-  const apiURL = 
-    (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
-        ? "http://localhost:5000/booking"
-        : "https://travelrecommendation-tl40.onrender.com/booking"
-    );
+  // CRITICAL FIX: Detect environment correctly
+  const hostname = window.location.hostname;
+  const isLocalhost = hostname === "localhost" || 
+                      hostname === "127.0.0.1" || 
+                      hostname === "";
 
-  console.log('Sending booking to:', apiURL); // Debug log
+  // Use Render URL for production, localhost for local development
+  const apiURL = isLocalhost
+    ? "http://localhost:5000/booking"
+    : "https://travelrecommendation-tl40.onrender.com/booking";
+
+  console.log('Current hostname:', hostname);
+  console.log('Is localhost?', isLocalhost);
+  console.log('API URL:', apiURL);
 
   try {
     const res = await fetch(apiURL, {
       method: "POST",
-      headers: { "Content-Type": "application/json" },
+      headers: { 
+        "Content-Type": "application/json"
+      },
       body: JSON.stringify({
         bookingDate,
         bookingTimes: timesArr,
@@ -78,13 +91,15 @@ document.getElementById("booking-form").addEventListener("submit", async (e) => 
       // Clear the form
       e.target.reset();
       
-      // Reset hidden fields and calendar selections
-      document.getElementById("bookingDate").value = "";
-      document.getElementById("bookingTimes").value = "";
+      // Reset hidden fields
+      const bookingDateEl = document.getElementById("bookingDate");
+      const bookingTimesEl = document.getElementById("bookingTimes");
+      if (bookingDateEl) bookingDateEl.value = "";
+      if (bookingTimesEl) bookingTimesEl.value = "";
       
-      // Clear visual selections (if you have these elements)
-      document.querySelectorAll('.days li.clicked').forEach(el => el.classList.remove('clicked'));
-      document.querySelectorAll('.timeline.clicked').forEach(el => el.classList.remove('clicked'));
+      // Clear visual selections
+      document.querySelectorAll('.days li.clicked')?.forEach(el => el.classList.remove('clicked'));
+      document.querySelectorAll('.timeline.clicked')?.forEach(el => el.classList.remove('clicked'));
       
       // Clear price display
       const dateLabel = document.querySelector('.date-label');
@@ -96,6 +111,11 @@ document.getElementById("booking-form").addEventListener("submit", async (e) => 
       if (timeLabel) timeLabel.textContent = '';
       if (totalHours) totalHours.textContent = '';
       if (priceLabel) priceLabel.textContent = '';
+      
+      // Clear time array
+      if (typeof time !== 'undefined') {
+        time = [];
+      }
       
     } else {
       responseMsg.textContent = data.message || "Failed to submit booking. Please try again.";

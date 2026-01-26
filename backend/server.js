@@ -12,11 +12,10 @@ const allowedOrigins = [
   "http://127.0.0.1:5500",
   "http://localhost:5173",
   "http://127.0.0.1:5173",
-  "https://purple-herring-149129.hostingersite.com", // Add your production domain
+  "https://purple-herring-149129.hostingersite.com",
   process.env.FRONTEND_URL,
 ].filter(Boolean);
 
-// CORS configuration
 app.use(cors({
   origin: (origin, cb) => {
     if (!origin) return cb(null, true);
@@ -35,12 +34,13 @@ app.use(cors({
 
 app.use(express.json());
 
+// ✅ FIXED: Use environment variables for database connection
 const db = createPool({
-  host: "localhost",
-  user: "root",
-  password: "",
-  database: "formsubmit",
-  port: Number(process.env.DB_PORT || 3307),
+  host: process.env.DB_HOST || "localhost",
+  user: process.env.DB_USER || "root",
+  password: process.env.DB_PASSWORD || "",
+  database: process.env.DB_NAME || "formsubmit",
+  port: Number(process.env.DB_PORT || 3306),
   waitForConnections: true,
   connectionLimit: 10,
 });
@@ -48,11 +48,17 @@ const db = createPool({
 // Test database connection
 db.getConnection()
   .then(conn => {
-    console.log("✓ Database connected");
+    console.log("✓ Database connected to:", process.env.DB_HOST);
     conn.release();
   })
   .catch(err => {
     console.error("✗ Database connection failed:", err.message);
+    console.error("Connection details:", {
+      host: process.env.DB_HOST,
+      user: process.env.DB_USER,
+      database: process.env.DB_NAME,
+      port: process.env.DB_PORT
+    });
   });
 
 app.post('/contactus', async (req, res) => {
@@ -128,5 +134,5 @@ app.post("/booking", async (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-    console.log(`✓ Server running on http://localhost:${PORT}`);
+    console.log(`✓ Server running on port ${PORT}`);
 });
