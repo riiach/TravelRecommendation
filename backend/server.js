@@ -34,7 +34,7 @@ app.use(cors({
 
 app.use(express.json());
 
-// ✅ FIXED: Use environment variables for database connection
+// Use environment variables for database connection
 const db = createPool({
   host: process.env.DB_HOST || "localhost",
   user: process.env.DB_USER || "root",
