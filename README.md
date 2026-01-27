@@ -19,8 +19,8 @@ This project focuses on strong JavaScript fundamentals and real-world UI logic w
 
 ## Preview
 
-![Travel Today Preview](./preview.png)  
-*(Replace with your screenshot path)*
+![Calendar Preview](calendar.gif)
+![Travel Recommendation Search Preview](search.png)  
 
 ---
 
