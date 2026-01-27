@@ -638,7 +638,7 @@ form {
     left: 0%;
     right: 0%;
     width: auto;
-    height: 40vh;
+    height: auto;
     background-color: white;
     padding: 2em;
     display: none;

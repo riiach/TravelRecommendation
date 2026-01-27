@@ -418,7 +418,7 @@ body {
 }
 
 .title {
-    font-size: 2rem;
+    font-size: 1.5rem;
     margin-left: 10px;
 }
 
@@ -428,9 +428,16 @@ body {
     flex-direction: row;
     justify-content: end;
     align-items: center;
-    gap: 2em;
     font-weight: 700;
-    margin-right: 20px;
+    gap: 0.5em;
+    margin-right: 0.5em;
+}
+
+.nav a {
+  font-size: 1rem;
+  width: auto;
+  margin: 0;
+  padding: 0;
 }
 
 section {
