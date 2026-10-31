@@ -13,7 +13,7 @@ This project focuses on strong JavaScript fundamentals and real-world UI logic w
 
 ## Live Website
 
-🔗 https://purple-herring-149129.hostingersite.com/
+🔗 https://ria-travel-today.vercel.app/
 
 ---
 
